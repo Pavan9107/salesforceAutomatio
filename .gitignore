@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# Pytest
+.pytest_cache/
+
+# Playwright
+test-results/
+playwright-report/
+
+# Salesforce authentication
+auth.json
+
+# PyCharm
+.idea/
+
+# Credentials
+config/credentials.py
