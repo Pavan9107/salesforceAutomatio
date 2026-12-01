@@ -31,6 +31,11 @@ jobs:
         run: |
           echo "${{ secrets.AUTH_JSON }}" | base64 --decode > auth.json
 
+      - name: Verify auth file
+        run: |
+          ls -l auth.json
+          head -c 50 auth.json
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
