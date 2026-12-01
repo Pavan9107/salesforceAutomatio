@@ -1,34 +1,31 @@
 from pages.login_page import LoginPage
-
-from config.credentials import USERNAME, PASSWORD
+from config.settings import SALESFORCE_USERNAME, SALESFORCE_PASSWORD
 
 
 def create_auth(browser):
 
-        context = browser.new_context()
+    context = browser.new_context()
 
-        page = context.new_page()
+    page = context.new_page()
 
-        login_page = LoginPage(page)
+    login_page = LoginPage(page)
 
-        login_page.open()
+    login_page.open()
 
-        login_page.login(
-            USERNAME,
-            PASSWORD
-        )
+    login_page.login(
+        SALESFORCE_USERNAME,
+        SALESFORCE_PASSWORD
+    )
 
-        page.wait_for_url("**/lightning/**", timeout=60000)
+    print("Waiting for OTP verification...")
 
-        print("After login URL:", page.url)
-        print("After login title:", page.title())
+    # Keep browser open for manual OTP
+    page.pause()
 
-        page.wait_for_timeout(5000)
+    print("After OTP URL:", page.url)
 
-        context.storage_state(
-            path="auth.json"
-        )
+    context.storage_state(
+        path="auth.json"
+    )
 
-        context.close()
-
-
+    context.close()

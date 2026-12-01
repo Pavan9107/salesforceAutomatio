@@ -18,5 +18,6 @@ auth.json
 # PyCharm
 .idea/
 
-# Credentials
-config/credentials.py
+# Environment variables
+.env
+

@@ -1,0 +1,10 @@
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+SALESFORCE_USERNAME = os.getenv("SALESFORCE_USERNAME")
+SALESFORCE_PASSWORD = os.getenv("SALESFORCE_PASSWORD")
+
+print("DEBUG USERNAME:", SALESFORCE_USERNAME)
+print("DEBUG PASSWORD EXISTS:", SALESFORCE_PASSWORD is not None)
